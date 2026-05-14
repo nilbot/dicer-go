@@ -1,0 +1,27 @@
+image:
+  repository: ghcr.io/nilbot/dicer-assigner
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Ports mirror the upstream defaults so existing dashboards & probes work.
+rpcPort: 24500
+infoPort: 7777
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1
+    memory: 1Gi
+
+# YAML target configs to mount under /app/config/target_config.
+targetConfigs: {}
+#   demo: |
+#     owner_team_name: caching
+#     default_config:
+#       primary_rate_metric_config:
+#         max_load_hint: 30000
+
+# In-memory by default. Set to a list of endpoints to use etcd HA.
+etcd: []

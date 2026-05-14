@@ -1,0 +1,6 @@
+owner_team_name: caching
+default_config:
+  primary_rate_metric_config:
+    max_load_hint: 30000
+    imbalance_tolerance_hint: DEFAULT
+    uniform_load_reservation_hint: NO_RESERVATION

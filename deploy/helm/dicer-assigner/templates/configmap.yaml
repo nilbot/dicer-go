@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-targets
+data:
+{{- range $name, $cfg := .Values.targetConfigs }}
+  {{ $name }}.yaml: |
+{{ $cfg | indent 4 }}
+{{- end }}

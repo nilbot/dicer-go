@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector:
+    app.kubernetes.io/name: dicer-assigner
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: rpc
+      port: {{ .Values.rpcPort }}
+      targetPort: rpc
+    - name: http
+      port: {{ .Values.infoPort }}
+      targetPort: http
